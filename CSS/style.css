@@ -1,0 +1,113 @@
+/* Reset and base */
+body, html {
+  margin: 0; padding: 0; height: 100%;
+  background: #222;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  color: white;
+  user-select: none;
+  position: relative;
+  overflow-x: hidden;
+}
+
+#gameCanvas {
+  border: 4px solid #0f0;
+  background: #000;
+  display: none;
+  width: 90vw;
+  max-width: 600px;
+  height: auto;
+  aspect-ratio: 3 / 2; /* keep 600x400 aspect ratio */
+}
+
+/* Start screen overlay */
+#startScreen {
+  width: 100vw;
+  height: 100vh;
+  background: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 10;
+}
+
+#startButton {
+  font-size: 6vw;
+  padding: 1em 2em;
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  background-color: #00aaff;
+  color: white;
+  min-width: 150px;
+}
+
+#startButton:hover {
+  background-color: #0088cc;
+}
+
+#scoreBoard {
+  margin-top: 10px;
+  font-size: 5vw;
+  display: none;
+  user-select: none;
+  max-width: 600px;
+}
+
+/* Touch controls container */
+#touchControls {
+  position: fixed;
+  bottom: 40px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  z-index: 30;
+  display: none; /* hidden until game starts */
+  max-width: 600px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Touch control buttons */
+#touchControls button {
+  font-size: 12vw;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 10px;
+  background: #00aaff;
+  color: white;
+  user-select: none;
+  touch-action: none;
+  min-width: 80px;
+  min-height: 80px;
+  line-height: 1;
+}
+
+#touchControls button:active {
+  background: #0088cc;
+}
+
+/* Media queries for bigger screens */
+@media (min-width: 600px) {
+  #startButton {
+    font-size: 24px;
+    padding: 15px 40px;
+    min-width: unset;
+  }
+
+  #scoreBoard {
+    font-size: 24px;
+  }
+
+  #touchControls button {
+    font-size: 40px;
+    min-width: unset;
+    min-height: unset;
+  }
+}
